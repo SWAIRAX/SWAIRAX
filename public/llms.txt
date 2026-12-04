@@ -20,11 +20,19 @@ SWAIRAX builds production-grade software, data, and AI systems for businesses of
 - [TanzaBuild](https://swairax.com/products#tanzabuild): Tanzania's construction services platform — connect with contractors, source materials, and manage your build.
 - [Florré](https://swairax.com/products#florre): Luxury salon booking and beauty discovery app for Tanzania.
 
+## Client work
+Websites SWAIRAX designed, built and shipped. Each is live:
+- [Nishati Eco](https://nishatieco.netlify.app/): Clean-energy storefront for biomass briquettes, LPG and solar in Dar es Salaam — shop, savings calculator, agent recruitment and institutional quotes.
+- [Elite Community Organization](https://elitecommunityorg.netlify.app/): Bilingual (English/Swahili) site for a Tanzanian community organization working across five programme areas.
+- [AMA B Innovation](https://amabinnovation.netlify.app/): Corporate site for a Dar es Salaam health and environmental innovation company built around two patented products.
+
 ## Key pages
 - [Home](https://swairax.com/)
 - [About SWAIRAX](https://swairax.com/about)
 - [Services](https://swairax.com/services)
 - [Products](https://swairax.com/products)
+- [Our Work](https://swairax.com/our-work)
+- [Partnerships](https://swairax.com/partnerships)
 - [Sectors we serve](https://swairax.com/sectors)
 - [Blog](https://swairax.com/blog)
 - [Contact](https://swairax.com/contact)

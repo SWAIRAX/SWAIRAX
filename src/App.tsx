@@ -22,7 +22,6 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Careers = lazy(() => import("./pages/Careers"));
 const Resources = lazy(() => import("./pages/Resources"));
 const Blog = lazy(() => import("./pages/Blog"));
-const Clients = lazy(() => import("@/pages/clients"));
 const Industries = lazy(() => import("@/pages/Industries"));
 const FinancialServices = lazy(() => import("@/pages/industries/FinancialServices"));
 const Telecommunications = lazy(() => import("@/pages/industries/Telecommunications"));
@@ -49,7 +48,6 @@ const Partnerships = lazy(() => import("@/pages/Partnerships"));
 const OurWork = lazy(() => import("@/pages/OurWork"));
 const MfumoSMS = lazy(() => import("@/pages/MfumoSMS"));
 const MifumoLabs = lazy(() => import("@/pages/MifumoLabs"));
-const KinaraCopilot = lazy(() => import("@/pages/KinaraCopilot"));
 import { initScrollReveal } from "./hooks/useScrollReveal";
 import { setSEO, pageSEO } from "@/utils/seo";
 
@@ -98,6 +96,10 @@ const AppRoutes = () => {
       setSEO(pageSEO.terms);
     } else if (pathname === "/faq") {
       setSEO(pageSEO.faq);
+    } else if (pathname === "/our-work") {
+      setSEO(pageSEO.ourWork);
+    } else if (pathname === "/partnerships") {
+      setSEO(pageSEO.partnerships);
     }
 
     // Scroll reveal
@@ -121,7 +123,6 @@ const AppRoutes = () => {
       <Route path="/products" element={<Products />} />
       <Route path="/sectors" element={<Sectors />} />
       <Route path="/sectors/:slug" element={<SectorDetail />} />
-      <Route path="/clients" element={<Clients />} />
       <Route path="/industries" element={<Industries />} />
       <Route path="/industries/financial-services" element={<FinancialServices />} />
       <Route path="/industries/telecommunications" element={<Telecommunications />} />
@@ -153,7 +154,6 @@ const AppRoutes = () => {
       <Route path="/our-work" element={<OurWork />} />
       <Route path="/mfumo-sms" element={<MfumoSMS />} />
       <Route path="/mfumo-labs" element={<MifumoLabs />} />
-      <Route path="/kinara-copilot" element={<KinaraCopilot />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>

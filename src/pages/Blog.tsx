@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Parallax from "@/components/Parallax";
+import ShapePattern from "@/components/ShapePattern";
 import { Calendar, Clock, User, ArrowRight } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import { useNavigationWithScroll } from "@/utils/navigation";
@@ -22,20 +23,22 @@ const Blog = () => {
 
       {/* Hero — same style as the Partnerships page */}
       <section className="relative overflow-hidden text-white pt-36 pb-24 sm:pt-44 sm:pb-32 lg:pt-52 lg:pb-40">
-        {/* dotted red pattern background — drifts on scroll for depth */}
+        {/* Corner grid — the Book of Shapes tile field, painted in the brand
+            red through a mask so one asset carries the colour. Drifts on
+            scroll for depth, the way the dotted field it replaces did. The
+            outer element holds the dissolve and the inner one the pattern,
+            so the two masks stack without mask-composite. */}
         <Parallax speed={-0.25} clamp={150} className="absolute inset-x-0 -inset-y-[24%] h-[148%]">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundColor: "rgb(0,0,0)",
-              backgroundSize: "40px 40px",
-              backgroundImage:
-                "linear-gradient(45deg, rgba(214,46,10,0.35), transparent 40%), linear-gradient(-90deg, rgba(214,46,10,0.35), transparent 20%)",
-            }}
+          <div className="absolute inset-0 bg-black" />
+          <ShapePattern
+            pattern="corner-grid"
+            size="var(--cg-tile)"
+            position="right top"
+            className="swx-cg-tile absolute inset-0"
           />
         </Parallax>
         {/* dark gradient so the white type stays legible */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/65 via-black/35 to-black/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-black/0" />
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl lg:ml-[32%]">
             <p className="mb-6 pl-6 text-xs font-semibold uppercase tracking-[0.25em] text-white/70">SWAIRAX Blog</p>

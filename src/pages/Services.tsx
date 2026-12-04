@@ -4,14 +4,13 @@ import { SEOSchema } from "@/components/SEOSchema";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import ScrollReveal from "@/components/ScrollReveal";
 import SectionDivider from "@/components/SectionDivider";
+import ScrollReveal from "@/components/ScrollReveal";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Heading } from "@/components/ui/section";
 import { TextRevealCard } from "@/components/ui/text-reveal-card";
 import { services } from "@/data/services";
-import { Code2, Cpu, Lightbulb, Rocket } from "lucide-react";
+import { Check, Code2, Cpu, Lightbulb, Rocket } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -217,95 +216,155 @@ const Services = () => {
 
       <SectionDivider className="-mt-px w-full text-[#ff0000]" />
 
-      {/* Services — brand-red canvas, white type for contrast. */}
-      <section className="relative py-16 sm:py-20 lg:py-24 bg-[#ff0000] text-white">
-        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#ff0000] to-transparent" />
-        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row items-start md:items-center md:justify-between gap-6 mb-8">
-            <div className="flex-1">
-              {/* Force the base headline inside TextRevealCard to render
-                  white (it defaults to text-foreground, which would be too
-                  dark on red). The reveal layer's primary-red gradient
-                  reads softer over red, so we also brighten it via
-                  [&_p:nth-of-type(2)]:to-white for clearer contrast. */}
-              <TextRevealCard
-                text="Built to feel vivid and perform."
-                revealText="Design meets functionality"
-                className="bg-transparent border-none w-full p-0 mt-3 [&_p]:!text-white"
-              />
-              <p className="text-base md:text-lg text-white/85 max-w-2xl mt-3">
-                Select the lane you need. We pair bold visuals with resilient engineering so every interaction feels alive and every release feels safe.
-              </p>
-            </div>
+      {/* ---------------- Services — sticky stacking panels ----------------
+          Each panel pins just below the fixed header and the next one scrolls
+          up to cover it, so the list reads as a deck being dealt rather than
+          a grid. Panels alternate card surface / brand red.
+
+          position: sticky dies the moment ANY ancestor sets an overflow other
+          than visible, so neither this section nor its container may clip. */}
+      <section className="relative bg-[#ff0000] pb-28 pt-14 sm:pb-36 sm:pt-16 lg:pb-44">
+        <div className="container relative mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="mb-10 max-w-3xl sm:mb-12">
+            <TextRevealCard
+              text="Built to feel vivid and perform."
+              revealText="Design meets functionality"
+              className="mt-3 w-full border-none bg-transparent p-0 [&_p]:!text-white"
+            />
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
+              Select the lane you need. We pair bold visuals with resilient engineering so every
+              interaction feels alive and every release feels safe.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {services.map((service, index) => (
-              <Card
+          {services.map((service, index) => {
+            const red = index % 2 === 1;
+            return (
+              <article
                 key={service.slug}
                 id={service.slug}
-                onClick={() => navigateToTop(`/services/${service.slug}`)}
-                className="solution-card scroll-mt-24 bg-secondary border-border animate-slide-in-bottom group relative overflow-hidden cursor-pointer hover:border-primary/40 transition-colors"
-                style={{ animationDelay: `${index * 0.2}s` }}
+                className={[
+                  "sticky top-[86px] mb-7 grid scroll-mt-24 items-center gap-5 rounded-3xl p-5",
+                  "shadow-[0_-14px_40px_rgba(16,18,35,0.16)] dark:shadow-[0_-14px_40px_rgba(0,0,0,0.6)] sm:gap-7 sm:p-7",
+                  "lg:mb-12 lg:grid-cols-[1fr_1.15fr] lg:gap-12 lg:p-12",
+                  // Safety net on short screens: a panel taller than the
+                  // viewport scrolls inside itself instead of being cut off.
+                  "max-h-[calc(100dvh-100px)] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                  "lg:max-h-none lg:overflow-visible",
+                  red
+                    ? "bg-gradient-to-br from-primary to-[hsl(13_88%_30%)] text-white"
+                    : "border border-border/60 bg-card",
+                  // Odd panels put the image on the right, so the eye zig-zags
+                  // down the stack.
+                  red ? "lg:[&>*:first-child]:order-2" : "",
+                ].join(" ")}
               >
-                <CardContent className="p-8 relative overflow-hidden">
-                  {/* Animated SVG background */}
-                  <div className="absolute inset-0 opacity-5">
-                    <svg className="w-full h-full" viewBox="0 0 100 100">
-                      <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" strokeWidth="1" className="animate-spin-slow" />
-                      <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" strokeWidth="0.5" className="animate-spin-slow" style={{ animationDirection: 'reverse' }} />
-                    </svg>
-                  </div>
+                {/* The illustrations are line art on flat white. Multiply melts
+                    that white into whatever is behind it — the card surface and
+                    the red gradient alike — so no box outlines the artwork.
+                    Multiply needs a light backdrop, so a dark-mode card panel
+                    gets a white tile instead; red panels stay light enough to
+                    blend in either theme. The blend sits on the WRAPPER, not
+                    the img: on the img it would be isolated by the hover
+                    transform and flash its white box mid-animation. */}
+                <div
+                  className={[
+                    "h-[180px] shrink-0 sm:h-[220px] lg:h-[clamp(260px,30vw,380px)]",
+                    service.imageBlend === false ? "" : "mix-blend-multiply",
+                    // A dark card panel is too dark for either treatment —
+                    // multiply has nothing light to eat, and cut-out art with
+                    // black type disappears. Both get a white tile there.
+                    // Red panels stay light enough to work in either theme.
+                    red ? "" : "dark:rounded-2xl dark:bg-white dark:p-3 dark:mix-blend-normal",
+                  ].join(" ")}
+                >
+                  <img
+                    src={service.image}
+                    alt={service.cardTitle}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain transition-transform duration-500 hover:scale-[1.04]"
+                  />
+                </div>
 
-                  <div className="flex items-center justify-between mb-6 relative z-10">
-                    <div className={`card-icon rounded-xl bg-white/10 p-3 shadow-inner ${index % 2 === 1 ? "text-secondary-accent" : "text-primary"}`}>
-                      <service.icon className="h-8 w-8" />
-                    </div>
-                    <span className="text-xs px-3 py-1 rounded-full bg-muted text-muted-foreground group-hover:bg-primary/20 transition-colors duration-300">
-                      {service.badge}
-                    </span>
-                  </div>
+                <div>
+                  <span
+                    className={`inline-flex h-[52px] w-[52px] items-center justify-center rounded-[14px] sm:h-[60px] sm:w-[60px] ${
+                      red ? "bg-white/[0.16] text-white" : "bg-primary/10 text-primary"
+                    }`}
+                  >
+                    <service.icon className="h-7 w-7 sm:h-[30px] sm:w-[30px]" />
+                  </span>
 
-                  <h3 className="text-2xl font-bold mb-4 relative z-10">{service.title}</h3>
-                  <p className="text-muted-foreground mb-6 text-sm leading-relaxed relative z-10">
+                  <h2
+                    className={`mb-3 mt-2 text-2xl font-bold leading-[1.15] sm:text-3xl lg:text-4xl ${
+                      red ? "text-white" : "text-primary"
+                    }`}
+                  >
+                    {service.title}
+                  </h2>
+
+                  <p
+                    className={`mb-4 text-sm leading-relaxed sm:text-base ${
+                      red ? "text-white/85" : "text-muted-foreground"
+                    }`}
+                  >
                     {service.description}
                   </p>
 
-                  <ul className="mb-6 space-y-2 relative z-10">
+                  <h4
+                    className={`mb-3 text-xs font-bold uppercase tracking-[0.1em] ${
+                      red ? "text-white/80" : "text-primary/80"
+                    }`}
+                  >
+                    Key areas
+                  </h4>
+
+                  <ul className="mb-5 space-y-2">
                     {service.outcomes.map((outcome) => (
                       <li
                         key={outcome}
-                        className="flex items-start gap-2 text-sm text-muted-foreground"
+                        className={`relative pl-[30px] text-sm leading-[1.55] ${
+                          red ? "text-white/90" : "text-muted-foreground"
+                        }`}
                       >
-                        <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${index % 2 === 1 ? "bg-secondary-accent" : "bg-primary"}`} />
-                        <span>{outcome}</span>
+                        <span
+                          className={`absolute left-0 top-[3px] flex h-[18px] w-[18px] items-center justify-center rounded-full ${
+                            red ? "bg-white/[0.18]" : "bg-primary/[0.12]"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <Check
+                            className={`h-[11px] w-[11px] ${red ? "text-white" : "text-primary"}`}
+                            strokeWidth={3.4}
+                          />
+                        </span>
+                        {outcome}
                       </li>
                     ))}
                   </ul>
 
                   <Button
-                    variant="ghost"
-                    className="text-foreground hover:text-primary bg-transparent hover:bg-transparent p-0 relative z-10 group-hover:translate-x-1 transition-transform duration-300 focus-visible:ring-0"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigateToTop(`/services/${service.slug}`);
-                    }}
+                    onClick={() => navigateToTop(`/services/${service.slug}`)}
+                    className={
+                      red
+                        ? "rounded-full bg-white px-7 text-primary hover:bg-white/90"
+                        : "rounded-full px-7"
+                    }
                   >
                     {service.cta}
                   </Button>
-
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      {/* Red data-matrix divider at the end of the (red) Services section.
-          Lives OUTSIDE the section so it paints on the next section's
-          off-white surface — that way the red shapes are actually visible
-          and read as "the Services red is bleeding down into the next
-          section". Mirrors the hero pattern at Index.tsx:153. */}
+      {/* Red data-matrix block at the end of the red Services section. Lives
+          OUTSIDE the section so it paints on the next section's off-white
+          surface — the red teeth then read as the Services red bleeding down
+          into the section below instead of a hard horizontal cut. */}
       <SectionDivider className="-mt-px w-full text-[#ff0000]" />
 
       {/* Process — reduced top padding so the red divider above sits

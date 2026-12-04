@@ -1216,3 +1216,109 @@ All colors MUST be HSL.
         transform: none !important;
     }
 }
+/* ------------------------------------------------------------------
+   DeviceShowcase — the "recording" on /our-work.
+
+   A full-page capture is pinned to the top of a clipped device frame and
+   translated upward by `--swx-travel` (the share of its own height that
+   sits below the frame), so the loop walks a live site from header to
+   footer and back. The percentage is computed per capture in
+   DeviceShowcase.tsx; the holds at each end give the eye a beat to read
+   the top and the bottom of the page.
+   ------------------------------------------------------------------ */
+@keyframes swx-page-scroll {
+    0%,
+    7% {
+        transform: translate3d(0, 0, 0);
+    }
+    50%,
+    60% {
+        transform: translate3d(0, var(--swx-travel, -80%), 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.swx-scroll {
+    animation: swx-page-scroll var(--swx-duration, 30s) cubic-bezier(0.4, 0, 0.3, 1) infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Hovering a frame holds the page still so it can be read. */
+.swx-device:hover .swx-scroll {
+    animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .swx-scroll {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Shape fields — the bookofshapes.com patterns in /public/shapes.
+
+   Each is a flat SVG used as a CSS mask over a coloured box, so the
+   tone comes from a background class on the element (ShapePattern.tsx)
+   and the one asset serves light and dark mode. What lives here is only
+   what a class can carry: the dissolves, the drift, and tile sizes that
+   need a media query.
+   ------------------------------------------------------------------ */
+/* Dissolve a field toward the content it sits behind. */
+.swx-fade-l {
+    -webkit-mask-image: linear-gradient(to left, #000 26%, rgba(0, 0, 0, 0.4) 62%, transparent 92%);
+    mask-image: linear-gradient(to left, #000 26%, rgba(0, 0, 0, 0.4) 62%, transparent 92%);
+}
+
+.swx-fade-r {
+    -webkit-mask-image: linear-gradient(to right, #000 10%, rgba(0, 0, 0, 0.35) 55%, transparent 88%);
+    mask-image: linear-gradient(to right, #000 10%, rgba(0, 0, 0, 0.35) 55%, transparent 88%);
+}
+
+.swx-fade-b {
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 52%);
+    mask-image: linear-gradient(to top, transparent, #000 52%);
+}
+
+.swx-fade-y {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 38%, #000 62%, transparent);
+}
+
+/* The corner-tile field drifts a little, so the hero is never quite still. */
+.swx-drift {
+    animation: swx-drift 46s ease-in-out infinite alternate;
+}
+
+@keyframes swx-drift {
+    from {
+        transform: translate3d(0, -0.8%, 0) scale(1);
+    }
+    to {
+        transform: translate3d(-1.6%, 0.8%, 0) scale(1.045);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .swx-drift {
+        animation: none;
+    }
+}
+
+/* Corner grid (bookofshapes.com) — the asset lives in /public/shapes and is
+   painted through a mask, so the one file serves any background. The url()
+   stays inline in the component: Vite rewrites url() inside CSS against the
+   built stylesheet's folder, which breaks a /public path under base "./".
+   Only the tile size lives here, so it can shrink on a phone. */
+.swx-cg-tile {
+    --cg-tile: 414px 310px;
+}
+
+@media (max-width: 639px) {
+    .swx-cg-tile {
+        --cg-tile: 262px 196px;
+    }
+}

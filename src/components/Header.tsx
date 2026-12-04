@@ -51,6 +51,7 @@ const Header = () => {
   const navItems: NavItem[] = [
     { name: "Services", path: "/services" },
     { name: "Products", path: "/products" },
+    { name: "Our Work", path: "/our-work" },
     { name: "Sectors", path: "/sectors" },
     { name: "Blog", path: "/blog" },
   ];
@@ -64,6 +65,7 @@ const Header = () => {
   const mobileNavItems = [
     { name: "Services", path: "/services" },
     { name: "Products", path: "/products" },
+    { name: "Our Work", path: "/our-work" },
     { name: "Sectors", path: "/sectors" },
     { name: "Blog", path: "/blog" },
     { name: "About Us", path: "/about" },

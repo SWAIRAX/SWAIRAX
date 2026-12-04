@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => ({
         "/sectors",
         "/blog",
         "/contact",
+        "/our-work",
+        "/partnerships",
         ...serviceSlugs.map((s) => `/services/${s}`),
         ...sectorSlugs.map((s) => `/sectors/${s}`),
         ...blogPosts.map((p) => `/blog/${p.slug}`),

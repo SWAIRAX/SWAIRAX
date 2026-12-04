@@ -68,6 +68,11 @@ export interface Service {
   description: string;
   /** Hero background image (file inside /uploads). */
   image: string;
+  /** Services-page panels melt the illustration's white background into the
+   *  panel with a multiply blend. Set false when the PNG already carries a
+   *  transparent background — multiply would then only darken the artwork
+   *  (a blue illustration goes muddy brown on a red panel) for no gain. */
+  imageBlend?: boolean;
   /** Longer overview paragraph for the detail page intro. */
   overview: string;
   /** Bulleted "what we offer" list shown on the cards. */
@@ -92,7 +97,7 @@ export const services: Service[] = [
     heroTitle: "AI that ships — and works for your business.",
     description:
       "Custom AI models, automation, and intelligent systems tailored to your business.",
-    image: "/service/AI.png",
+    image: "/service/artificial-intelligence.jpg",
     overview:
       "We design, build, and deploy custom AI and ML solutions tailored to your business needs. From intelligent automation to predictive systems, we bring AI to work for you — with evals, safety, and monitoring baked in so models stay reliable long after launch.",
     outcomes: [
@@ -215,7 +220,7 @@ export const services: Service[] = [
     heroTitle: "Turn raw data into smarter decisions.",
     description:
       "Advanced analytics, insights, and data-driven decisions for your organization.",
-    image: "/service/data-science.png",
+    image: "/service/data-science.jpg",
     overview:
       "Transform raw data into powerful business insights. Our data science team helps you understand your data, find patterns, and make smarter decisions — translating findings into clear, actionable recommendations, not just charts.",
     outcomes: [
@@ -338,7 +343,7 @@ export const services: Service[] = [
     heroTitle: "Protect your business from modern threats.",
     description:
       "Enterprise-grade security from vulnerability assessment to full security architecture.",
-    image: "/service/cybersercurity.png",
+    image: "/service/cybersecurity.jpg",
     overview:
       "Protect your business from modern cyber threats. We provide comprehensive security solutions from vulnerability assessment to full enterprise security architecture — and we help your team build the habits that keep you safe.",
     outcomes: [
@@ -461,7 +466,7 @@ export const services: Service[] = [
     heroTitle: "Handle massive datasets at scale.",
     description:
       "Infrastructure that processes, stores, and analyzes large-scale data in real time.",
-    image: "/service/bigdata.png",
+    image: "/service/bigdata.jpg",
     overview:
       "Handle massive datasets at scale. We design and build data infrastructure that processes, stores, and analyzes large volumes of data in real time — so insight keeps up with the speed of your business.",
     outcomes: [
@@ -584,7 +589,7 @@ export const services: Service[] = [
     heroTitle: "Reliable, scalable, beautiful software.",
     description:
       "Full-stack web, mobile, and backend development, built for performance.",
-    image: "/service/softwareengineer.png",
+    image: "/service/softwareengineer.jpg",
     overview:
       "From mobile apps to enterprise backends, we build reliable, scalable, and beautiful software. Every line of code is written with performance and maintainability in mind — and an Africa-first eye for mobile money, local languages, and real infrastructure.",
     outcomes: [
@@ -708,6 +713,10 @@ export const services: Service[] = [
     description:
       "Cloud infrastructure, CI/CD, and automation so your software ships fast and stays up.",
     image: "/service/devops.png",
+    // The only coloured 3-D artwork of the six. Multiply turned its blue
+    // muddy on the red panel, so the white was cut out of the file itself
+    // (alpha channel) and it needs no blend at all.
+    imageBlend: false,
     overview:
       "We set up the cloud infrastructure and automation that lets your team ship confidently and operate reliably. From CI/CD pipelines to containerized deployments and observability, we make releases boring — in the best way.",
     outcomes: [

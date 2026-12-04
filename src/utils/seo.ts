@@ -182,4 +182,19 @@ export const pageSEO: { [key: string]: SEOConfig } = {
 		keywords: "FAQ, Help, Questions, Support, Information",
 		canonicalUrl: `${baseUrl}/faq`,
 	},
+	ourWork: {
+		title: "Our Work - Websites & Products We've Built | SWAIRAX",
+		description:
+			"Live client websites designed and built by SWAIRAX in Tanzania — Nishati Eco, Elite Community Organization and AMA B Innovation — with full desktop and mobile previews.",
+		keywords:
+			"Our Work, Portfolio, Web Design Tanzania, Website Development Tanzania, Case Studies, SWAIRAX projects",
+		canonicalUrl: `${baseUrl}/our-work`,
+	},
+	partnerships: {
+		title: "Partnerships - Partners & Clients | SWAIRAX",
+		description:
+			"The hubs, institutions and companies SWAIRAX builds alongside — from COSTECH, Buni and DTBI to the clients whose platforms we design and ship.",
+		keywords: "Partnerships, Partners, Clients, Collaboration, Tanzania Tech, SWAIRAX",
+		canonicalUrl: `${baseUrl}/partnerships`,
+	},
 };

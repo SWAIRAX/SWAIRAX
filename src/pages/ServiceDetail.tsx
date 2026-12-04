@@ -95,6 +95,11 @@ const ServiceDetail = () => {
         imageSrc={service.image}
         imageAlt={service.title}
         size="md"
+        /* The service artwork is light line illustration, not photography, so
+           the hero's bottom-anchored gradient alone leaves the headline sitting
+           on a pale ground. This flat wash sits under the z-10 text block and
+           darkens the top half enough for white type. */
+        className="after:pointer-events-none after:absolute after:inset-0 after:bg-black/35"
         eyebrow={<><Icon className="h-4 w-4 mr-2" />{service.badge}</>}
         title={
           <Heading as="h1" size="display" className="font-black text-white">
