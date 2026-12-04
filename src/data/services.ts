@@ -68,11 +68,6 @@ export interface Service {
   description: string;
   /** Hero background image (file inside /uploads). */
   image: string;
-  /** Services-page panels melt the illustration's white background into the
-   *  panel with a multiply blend. Set false when the PNG already carries a
-   *  transparent background — multiply would then only darken the artwork
-   *  (a blue illustration goes muddy brown on a red panel) for no gain. */
-  imageBlend?: boolean;
   /** Longer overview paragraph for the detail page intro. */
   overview: string;
   /** Bulleted "what we offer" list shown on the cards. */
@@ -712,11 +707,11 @@ export const services: Service[] = [
     heroTitle: "Ship faster. Run reliably. Sleep at night.",
     description:
       "Cloud infrastructure, CI/CD, and automation so your software ships fast and stays up.",
+    // The white (and its drop shadow) was cut out of this file into an alpha
+    // channel, so the multiply blend has nothing pale left to fight with and
+    // the artwork takes the panel's colour cleanly, the way the flat line-art
+    // illustrations do.
     image: "/service/devops.png",
-    // The only coloured 3-D artwork of the six. Multiply turned its blue
-    // muddy on the red panel, so the white was cut out of the file itself
-    // (alpha channel) and it needs no blend at all.
-    imageBlend: false,
     overview:
       "We set up the cloud infrastructure and automation that lets your team ship confidently and operate reliably. From CI/CD pipelines to containerized deployments and observability, we make releases boring — in the best way.",
     outcomes: [

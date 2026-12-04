@@ -270,11 +270,10 @@ const Services = () => {
                 <div
                   className={[
                     "h-[180px] shrink-0 sm:h-[220px] lg:h-[clamp(260px,30vw,380px)]",
-                    service.imageBlend === false ? "" : "mix-blend-multiply",
-                    // A dark card panel is too dark for either treatment —
-                    // multiply has nothing light to eat, and cut-out art with
-                    // black type disappears. Both get a white tile there.
-                    // Red panels stay light enough to work in either theme.
+                    "mix-blend-multiply",
+                    // Multiply needs a light backdrop, so a dark card panel
+                    // gets a white tile instead. Red panels stay light enough
+                    // to blend in either theme.
                     red ? "" : "dark:rounded-2xl dark:bg-white dark:p-3 dark:mix-blend-normal",
                   ].join(" ")}
                 >
