@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import type * as Three from "three";
 
@@ -9,6 +9,51 @@ const inChristmasSeason = () => {
 
 const SantaFlight = () => {
   const hostRef = useRef<HTMLDivElement>(null);
+  const dragOrigin = useRef<{ pointerX: number; pointerY: number; x: number; y: number; left: number; top: number; width: number; height: number } | null>(null);
+  const [drag, setDrag] = useState({ x: 0, y: 0 });
+  const [anchored, setAnchored] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
+  const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const flight = event.currentTarget.parentElement;
+    if (!flight) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    const rect = flight.getBoundingClientRect();
+    dragOrigin.current = {
+      pointerX: event.clientX,
+      pointerY: event.clientY,
+      x: drag.x,
+      y: drag.y,
+      left: rect.left,
+      top: rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
+    setAnchored(true);
+    setDragging(true);
+  };
+
+  const moveDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const origin = dragOrigin.current;
+    if (!origin) return;
+    const maxX = Math.max(0, window.innerWidth - origin.width - origin.left);
+    const maxY = Math.max(0, window.innerHeight - origin.height - origin.top);
+    const minX = Math.min(0, -origin.left);
+    const minY = Math.min(0, -origin.top);
+    const nextX = Math.max(minX, Math.min(maxX, event.clientX - origin.pointerX));
+    const nextY = Math.max(minY, Math.min(maxY, event.clientY - origin.pointerY));
+    setDrag({ x: origin.x + nextX, y: origin.y + nextY });
+  };
+
+  const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    dragOrigin.current = null;
+    setDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
 
   useEffect(() => {
     const host = hostRef.current;
@@ -126,7 +171,24 @@ const SantaFlight = () => {
     };
   }, []);
 
-  return createPortal(<div ref={hostRef} className="christmas-santa-flight" />, document.body);
+  return createPortal(
+    <div className={`christmas-santa-flight${dragging ? " is-dragging" : ""}`} style={{ animationPlayState: anchored ? "paused" : "running" }}>
+      <div
+        ref={hostRef}
+        className="christmas-santa-drag-target"
+        role="button"
+        tabIndex={0}
+        aria-label="Drag Santa to move him out of the way"
+        title="Drag Santa to move him out of the way"
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        style={{ transform: `translate3d(${drag.x}px, ${drag.y}px, 0)` }}
+      />
+    </div>,
+    document.body,
+  );
 };
 
 /** Site wide seasonal layer, enabled December 1–26 in the visitor's local time. */
