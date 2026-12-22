@@ -50,6 +50,7 @@ const MfumoSMS = lazy(() => import("@/pages/MfumoSMS"));
 const MifumoLabs = lazy(() => import("@/pages/MifumoLabs"));
 import { initScrollReveal } from "./hooks/useScrollReveal";
 import { setSEO, pageSEO } from "@/utils/seo";
+import ChristmasSeason from "@/components/ChristmasSeason";
 
 const queryClient = new QueryClient();
 
@@ -175,6 +176,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ChristmasSeason />
             <AppRoutes />
           </BrowserRouter>
           <Analytics />
